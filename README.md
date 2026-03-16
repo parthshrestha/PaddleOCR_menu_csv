@@ -78,27 +78,6 @@ python -m pip install -r requirements.txt
 python main.py data/input/tiffins1.jpg
 ```
 
-## Useful test flags
-
-Skip upscaling:
-
-```bash
-python main.py data/input/tiffins1.jpg --skip-upscale
-```
-
-Lower or raise OCR confidence threshold:
-
-```bash
-python main.py data/input/tiffins1.jpg --text-threshold 0.15
-python main.py data/input/tiffins1.jpg --text-threshold 0.40
-```
-
-Send output somewhere else:
-
-```bash
-python main.py data/input/tiffins1.jpg --output-root debug_runs
-```
-
 ## What gets saved
 
 After a run, you should see a folder like this:
@@ -129,19 +108,3 @@ When OCR looks wrong, check these in order:
 3. `ocr_raw.json`
 4. `lines.json`
 5. `ocr_text.txt`
-
-That way you can tell whether the issue is:
-- image quality
-- OCR detection
-- text recognition
-- or your own line grouping logic
-
-## Next step after this works
-
-Once raw OCR is stable, the next backend-only step should be a separate parser file that turns OCR lines into:
-- section headers
-- item names
-- prices
-- optional descriptions
-
-Keep that as a separate stage so OCR debugging stays clean.
